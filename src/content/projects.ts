@@ -18,6 +18,8 @@ import tabletka from '@/assets/portfolio/tabletka.png';
 import onestaff from '@/assets/portfolio/onestaff.png';
 import globalEducation from '@/assets/portfolio/globaleducation.png';
 import deltavision from '@/assets/portfolio/deltavision.png';
+import bizora from '@/assets/portfolio/bizora.png';
+import fstudio from '@/assets/portfolio/fstudio.png';
 
 export type ProjectCategory = 'web' | 'shop' | 'platform' | 'mobile' | 'bot';
 
@@ -53,6 +55,8 @@ export interface Project {
   platforms: string[];
   /** Featured projects get a large case-study layout. Order matters. */
   featured?: boolean;
+  /** Our own product, not client work: listed in the portfolio, left out of the client marquee. */
+  own?: boolean;
   copy: Localized<ProjectCopy>;
 }
 
@@ -249,6 +253,56 @@ export const projects: Project[] = [
         industry: 'E-commerce',
         summary:
           "Mahsulotlar katalogi va kartochkalariga ega uskunalar internet-do'koni — vaqt cheklovisiz onlayn savdo.",
+      },
+    },
+  },
+  {
+    id: 'bizora',
+    name: 'Bizora',
+    url: 'https://bizora-ai.uz/',
+    linkLabel: 'bizora-ai.uz',
+    image: bizora,
+    device: 'desktop',
+    category: 'platform',
+    platforms: ['Web'],
+    own: true,
+    copy: {
+      ru: {
+        format: 'SaaS-платформа для бизнеса',
+        industry: 'Учёт и ИИ',
+        summary:
+          'Наш собственный продукт: склад, каталог, клиенты и поставщики и ИИ-сотрудники в одной системе.',
+      },
+      uz: {
+        format: 'Biznes uchun SaaS-platforma',
+        industry: 'Hisob va AI',
+        summary:
+          "O'z mahsulotimiz: ombor, katalog, mijozlar va yetkazib beruvchilar hamda AI xodimlar bitta tizimda.",
+      },
+    },
+  },
+  {
+    id: 'fstudio',
+    name: 'F Studio',
+    url: 'https://fstudio.uz/',
+    linkLabel: 'fstudio.uz',
+    image: fstudio,
+    device: 'desktop',
+    category: 'platform',
+    platforms: ['Web'],
+    own: true,
+    copy: {
+      ru: {
+        format: 'ИИ-студия видео и контента',
+        industry: 'Контент и маркетинг',
+        summary:
+          'Наш собственный продукт: моушн-ролики и 3D по описанию, нарезка длинных видео на клипы и мемы для соцсетей.',
+      },
+      uz: {
+        format: 'Video va kontent uchun AI-studiya',
+        industry: 'Kontent va marketing',
+        summary:
+          "O'z mahsulotimiz: tavsif bo'yicha moushn-roliklar va 3D, uzun videolardan kliplar va ijtimoiy tarmoqlar uchun memlar.",
       },
     },
   },
@@ -453,4 +507,4 @@ export const projects: Project[] = [
 export const featuredProjects = projects.filter((p) => p.featured === true);
 
 /** Distinct clients shown in the trust marquee (real portfolio names only). */
-export const clientNames: string[] = projects.map((p) => p.name);
+export const clientNames: string[] = projects.filter((p) => p.own !== true).map((p) => p.name);
