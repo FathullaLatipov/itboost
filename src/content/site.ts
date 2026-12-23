@@ -14,12 +14,9 @@ export const site = {
     uz: "Toshkent, O'zbekiston",
   } satisfies Localized<string>,
   mapUrl: 'https://maps.google.com/?q=Tashkent,+Uzbekistan',
-  /**
-   * Social profiles. Leave empty to hide a link.
-   * TODO(itboost): add real Instagram / Telegram channel URLs (the old site linked to "#").
-   */
+  /** Social profiles. Leave empty to hide a link. */
   social: {
-    instagram: '',
-    telegram: '',
+    instagram: 'https://www.instagram.com/itboost.uz/',
+    telegram: 'https://t.me/itboostuz',
   },
 } as const;
