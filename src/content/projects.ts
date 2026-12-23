@@ -18,6 +18,7 @@ import tabletka from '@/assets/portfolio/tabletka.png';
 import onestaff from '@/assets/portfolio/onestaff.png';
 import globalEducation from '@/assets/portfolio/globaleducation.png';
 import deltavision from '@/assets/portfolio/deltavision.png';
+import turkmed from '@/assets/portfolio/turkmed.png';
 import bizora from '@/assets/portfolio/bizora.png';
 import fstudio from '@/assets/portfolio/fstudio.png';
 
@@ -253,6 +254,28 @@ export const projects: Project[] = [
         industry: 'E-commerce',
         summary:
           "Mahsulotlar katalogi va kartochkalariga ega uskunalar internet-do'koni — vaqt cheklovisiz onlayn savdo.",
+      },
+    },
+  },
+  {
+    id: 'turkmed',
+    name: 'TürkMed EKU Markazi',
+    url: 'https://www.turkmedeku.com/',
+    linkLabel: 'turkmedeku.com',
+    image: turkmed,
+    device: 'desktop',
+    category: 'web',
+    platforms: ['Web'],
+    copy: {
+      ru: {
+        format: 'Сайт клиники с онлайн-записью',
+        industry: 'Медицина',
+        summary: 'Сайт центра ЭКО в Ташкенте: о клинике, команда врачей, истории пациентов и запись на консультацию.',
+      },
+      uz: {
+        format: 'Onlayn yozilishli klinika sayti',
+        industry: 'Tibbiyot',
+        summary: "Toshkentdagi EKU markazi sayti: klinika haqida, shifokorlar jamoasi, bemorlar hikoyalari va maslahatga yozilish.",
       },
     },
   },
